@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#05070d">
+  <meta name="description" content="Star Rocks — classic 1979-style vector zero-gravity space shooter with splitting polygon rocks, hyperspace warp, and desktop fullscreen.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Star Rocks">
+  <meta property="og:description" content="Pilot a zero-gravity vector starship, shatter splitting space rocks across a wrap-around universe, and warp out of danger.">
+  <title>Star Rocks</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./audio.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body data-theme="vec">
+  <main class="shell">
+    <section class="play-col" id="playCol">
+      <div class="mobile-hud" aria-label="Status">
+        <div class="hud-pill"><span data-text="scoreLabel">Score</span><strong id="mScore" dir="ltr">0</strong></div>
+        <div class="hud-pill"><span data-text="bestLabel">Best</span><strong id="mBest" dir="ltr">0</strong></div>
+        <div class="hud-pill"><span data-text="waveLabel">Wave</span><strong id="mWave" dir="ltr">1</strong></div>
+        <div class="hud-pill"><span data-text="livesLabel">Ships</span><strong id="mLives" dir="ltr">3</strong></div>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="gameCanvas" width="480" height="360" aria-label="Star Rocks vector space arena"></canvas>
+        <button id="fsExitBtn" class="fs-exit-btn" type="button" data-text="exitFullscreen">✕ Exit Fullscreen</button>
+      </div>
+
+      <div class="touch-pad" aria-label="Ship controls">
+        <div class="pad-group">
+          <button id="btnLeft" class="pad-btn" type="button" aria-label="Rotate left">↺</button>
+          <button id="btnRight" class="pad-btn" type="button" aria-label="Rotate right">↻</button>
+        </div>
+        <div class="pad-group">
+          <button id="btnThrust" class="pad-btn pad-thrust" type="button" data-text="thrustBtn">▲ THRUST</button>
+          <button id="btnFire" class="pad-btn pad-fire" type="button" data-text="fireBtn">● FIRE</button>
+          <button id="btnWarp" class="pad-btn pad-warp" type="button" aria-label="Warp">⚡</button>
+        </div>
+      </div>
+
+      <div id="resultOverlay" class="overlay" hidden>
+        <div class="overlay-card">
+          <h2 id="overlayTitle" data-text="gameOverTitle">Ship Lost</h2>
+          <p id="overlayDesc" class="overlay-desc"></p>
+          <div class="overlay-actions">
+            <button id="overlayPrimaryBtn" class="btn btn-primary" type="button" data-text="restart">New Game</button>
+            <button id="overlayShareBtn" class="btn" type="button" data-text="share">Share</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-col">
+      <header class="brand-card">
+        <div class="brand-row">
+          <div>
+            <h1 data-text="appTitle">Star Rocks</h1>
+            <p class="subtitle" data-text="subtitle">1979 zero-gravity vector shooter</p>
+          </div>
+          <span class="ver-badge" id="version" dir="ltr">v001</span>
+        </div>
+      </header>
+
+      <section class="stats-card" aria-label="Telemetry">
+        <div class="stat"><span data-text="scoreLabel">Score</span><strong id="scoreVal" dir="ltr">0</strong></div>
+        <div class="stat"><span data-text="bestLabel">Best</span><strong id="bestVal" dir="ltr">0</strong></div>
+        <div class="stat"><span data-text="waveLabel">Wave</span><strong id="waveVal" dir="ltr">1</strong></div>
+        <div class="stat"><span data-text="livesLabel">Ships</span><strong id="livesVal" dir="ltr">3</strong></div>
+      </section>
+
+      <section class="controls-card">
+        <button id="warpBtn" class="btn-warp" type="button" data-text="warpBtn">⚡ Hyperspace Warp (Shift)</button>
+        <p class="hint-line" data-text="controlHint">←/→ Rotate · ↑ Thrust · Space Fire · F Fullscreen</p>
+      </section>
+
+      <section class="actions-card">
+        <div class="action-grid">
+          <button id="restartBtn" class="btn" type="button" data-text="restart">New Game</button>
+          <button id="fullscreenBtn" class="btn" type="button" data-text="fullscreen">⛶ Fullscreen</button>
+          <button id="themeBtn" class="btn" type="button" data-text="themeToggle">Switch Theme</button>
+          <button id="soundBtn" class="btn" type="button" data-text="soundOn">Sound: On</button>
+          <button id="shareBtn" class="btn" type="button" data-text="share">Share</button>
+          <button id="help" class="btn" type="button" data-text="help">Help</button>
+        </div>
+      </section>
+    </aside>
+
+    <div class="mobile-bar">
+      <button id="mRestartBtn" class="btn-sm" type="button" data-text="restartShort">Retry</button>
+      <button id="mSoundBtn" class="btn-sm" type="button" aria-label="Toggle sound">🔊</button>
+      <button id="mThemeBtn" class="btn-sm" type="button" aria-label="Toggle theme">🎨</button>
+      <button id="mShareBtn" class="btn-sm" type="button" aria-label="Share">📤</button>
+      <button id="mHelpBtn" class="btn-sm" type="button" aria-label="Help">?</button>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide" class="dialog">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" class="btn-close" aria-label="Close">×</button>
+    </form>
+    <div class="dialog-body">
+      <div class="lang-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <section class="help-block">
+        <h3 data-text="rulesTitle">How to Play</h3>
+        <p data-text="rule1"></p>
+        <p data-text="rule2"></p>
+        <p data-text="rule3"></p>
+      </section>
+      <section class="help-block history-box">
+        <h3 data-text="historyTitle">📜 Gaming History Card</h3>
+        <p data-text="ruleHistory"></p>
+      </section>
+      <!-- web:install -->
+      <button id="update" type="button" class="btn" data-text="checkUpdate" hidden>Check for updates and install</button>
+      <p data-text="browserUpdates"></p>
+      <span id="updateStatus" class="small" role="status"></span>
+      <a id="offline" class="btn" href="./offline.html" download="star-rocks.html">
+        <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      </a>
+      <p data-text="downloadHelp"></p>
+      <details id="versions">
+        <summary data-text="pastTitle">Version history</summary>
+        <div class="small"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+        <p class="small" data-text="pastHint"></p>
+        <p id="versionNotice" class="small" role="status" hidden></p>
+        <ul id="pastVersions" class="past-list"></ul>
+        <button id="allVersions" type="button" class="btn" data-text="pastAll" hidden>Show all versions</button>
+      </details>
+      <h3 class="small">iPhone / iPad</h3>
+      <p class="small" data-text="installApple"></p>
+      <h3 class="small">Android</h3>
+      <p class="small" data-text="installAndroid"></p>
+      <!-- /web:install -->
+      <footer class="help-block foot-links">
+        <p class="small" data-text="author"></p>
+        <div class="link-row">
+          <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+          <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=star-rocks&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+          <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>
